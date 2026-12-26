@@ -4,6 +4,7 @@ import About from './pages/About';
 import Certifications from './pages/Certifications';
 import DefaultPage from './pages/DefaultPage';
 import Education from './pages/Education';
+import ErrorPage from './pages/ErrorPage';
 import Home from './pages/Home';
 import Jobs from './pages/Jobs';
 import Projects from './pages/Projects';
@@ -16,6 +17,7 @@ const router = createHashRouter([
 	{
 		path: urlPaths.DEFAULT,
 		element: <DefaultPage />,
+		errorElement: <ErrorPage />,
 		children: [
 			{ index: true, element: redirectHome },
 			{ path: urlPaths.HOME, element: <Home /> },
@@ -26,9 +28,9 @@ const router = createHashRouter([
 			{ path: urlPaths.PROJECTS, element: <Projects /> },
 			{ path: urlPaths.CERTIFICATIONS, element: <Certifications /> },
 			{ path: urlPaths.WAREHOUSE, element: <Warehouse /> },
+			{ path: '*', element: redirectHome },
 		],
 	},
-	{ path: '*', element: redirectHome },
 ]);
 
 export default function Router() {
