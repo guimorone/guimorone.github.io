@@ -28,7 +28,7 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: ${{ vars.BUN_VERSION }}
+          bun-version-file: website/package.json
 
       - name: Read version from package.json
         id: app-version

@@ -36,17 +36,23 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
 
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: ${{ vars.BUN_VERSION }}
+          bun-version-file: website/package.json
 
       - name: Install Dependencies and Deploy
         working-directory: ${{ github.workspace }}/website
         env:
           TAG: ${{ inputs.tag }}
         run: |
-          bun install
+          bun install --frozen-lockfile
+
           if [[ -n "$TAG" ]]; then
             bun run deploy -m "Deploy tag $TAG"
           else
