@@ -1,7 +1,7 @@
 import { SKILLS } from '@/constants/paths';
 import { classNames, getSkillSearchParams, sortByTitleOrLabelFunction } from '@/utils';
 import { Tooltip } from 'flowbite-react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import type { FC } from 'react';
 import type { FeedProps } from '@/types/components';
 

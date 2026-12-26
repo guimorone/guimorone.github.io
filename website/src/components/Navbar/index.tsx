@@ -4,7 +4,7 @@ import { classNames } from '@/utils';
 import { useMediaQuery } from '@/utils/hooks';
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { navigation } from './config';
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 1280px)';
@@ -60,7 +60,7 @@ export default function Navbar() {
 											<Icon className="size-4" />
 											<span>{name}</span>
 											{isCurrent && (
-												<span className="absolute h-px inset-x-1 -bottom-px bg-gradient-to-r from-teal-400/0 via-teal-400/40 to-teal-400/0"></span>
+												<span className="absolute h-px inset-x-1 -bottom-px bg-linear-to-r from-teal-400/0 via-teal-400/40 to-teal-400/0"></span>
 											)}
 										</Link>
 									) : (
@@ -81,11 +81,11 @@ export default function Navbar() {
 			<Dialog as="div" className="xl:hidden" open={mobileMenuOpen} onClose={handleCloseMobileMenu}>
 				<DialogBackdrop
 					transition
-					className="fixed inset-0 z-50 transition-opacity duration-300 data-[closed]:opacity-0"
+					className="fixed inset-0 z-50 transition-opacity duration-300 data-closed:opacity-0"
 				/>
 				<DialogPanel
 					transition
-					className="fixed inset-y-0 right-0 z-50 transition duration-300 ease-out data-[closed]:translate-x-full w-full px-6 py-6 overflow-y-auto bg-gradient-to-b from-zinc-500 to-zinc-900 sm:max-w-sm sm:ring-1 sm:ring-white/10"
+					className="fixed inset-y-0 right-0 z-50 transition duration-300 ease-out data-closed:translate-x-full w-full px-6 py-6 overflow-y-auto bg-linear-to-b from-zinc-500 to-zinc-900 sm:max-w-sm sm:ring-1 sm:ring-white/10"
 				>
 					<div className="flex items-center justify-between">
 						<button

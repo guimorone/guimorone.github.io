@@ -3,7 +3,7 @@ import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import { getDocumentTitle } from '@/utils';
 import { useDocumentTitle } from '@/utils/hooks';
-import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 
 export default function DefaultPage() {
 	const { pathname } = useLocation();

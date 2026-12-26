@@ -21,7 +21,7 @@ export default function Home() {
 				forceCenter
 				additionalButtons={additionalButtons}
 			/>
-			<p className="!mt-2 text-xs md:text-sm text-zinc-300">
+			<p className="-mt-4 text-xs md:text-sm text-zinc-300">
 				You can always get the{' '}
 				<a
 					href={RESUME_URL}

@@ -1,4 +1,7 @@
 {
+  "ignore": [
+    ".flowbite-react/**"
+  ],
   "ignoreDependencies": [
     "@ianvs/prettier-plugin-sort-imports"
   ]

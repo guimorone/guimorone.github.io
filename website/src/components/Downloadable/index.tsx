@@ -24,7 +24,7 @@ const Downloadable: FC<DownloadableProps> = ({
 					<a
 						href={filepath}
 						target="_blank"
-						className="inline-flex items-center text-center gap-x-2 rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-zinc-900 shadow-sm hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+						className="inline-flex items-center text-center gap-x-2 rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-zinc-900 shadow-xs hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 					>
 						<MdOutlinePreview className="-ml-0.5 size-5" />
 						<span>Show Preview</span>
@@ -34,7 +34,7 @@ const Downloadable: FC<DownloadableProps> = ({
 					href={filepath}
 					target="_blank"
 					download={filename}
-					className="inline-flex items-center text-center gap-x-2 rounded-md bg-teal-600 px-3.5 py-2.5 text-sm font-semibold text-zinc-100 shadow-sm hover:bg-teal-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+					className="inline-flex items-center text-center gap-x-2 rounded-md bg-teal-600 px-3.5 py-2.5 text-sm font-semibold text-zinc-100 shadow-xs hover:bg-teal-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
 				>
 					<Icon className="-ml-0.5 size-5" />
 					<span>Download {label}</span>
@@ -48,7 +48,7 @@ const Downloadable: FC<DownloadableProps> = ({
 						className={classNames(
 							button.bgColor,
 							button.textColor ?? 'text-zinc-100',
-							'inline-flex items-center text-center gap-x-2 rounded-md px-3.5 py-2.5 text-sm font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
+							'inline-flex items-center text-center gap-x-2 rounded-md px-3.5 py-2.5 text-sm font-semibold shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2'
 						)}
 					>
 						<button.Icon className="-ml-0.5 size-5" />

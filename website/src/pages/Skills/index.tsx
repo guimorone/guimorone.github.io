@@ -6,7 +6,7 @@ import Stars from '@/components/Stars';
 import { MODAL_OPEN_VALUE, MODAL_SEARCH_PARAM, SKILL_SEARCH_PARAM } from '@/constants/paths';
 import { LINKEDIN_SKILLS_URL } from '@/constants/urls';
 import { classNames, getSkillSearchParams } from '@/utils';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import SkillDescription from './SkillDescription';
 import { languages, skills, subtitle, title } from './config';
 import type { SkillType } from '@/types';

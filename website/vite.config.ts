@@ -1,24 +1,16 @@
-import path from 'path';
+import path from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import flowbiteReact from 'flowbite-react/plugin/vite';
 import { defineConfig } from 'vite';
-import type { ConfigEnv, UserConfig } from 'vite';
 
-export default defineConfig(({ command }: ConfigEnv): UserConfig => {
-	const config: UserConfig = {
-		plugins: [react()],
-		resolve: {
-			alias: {
-				'~': path.resolve(__dirname, 'node_modules'),
-				'@': path.resolve(__dirname, 'src'),
-			},
+export default defineConfig({
+	plugins: [react(), tailwindcss(), flowbiteReact()],
+	resolve: {
+		alias: {
+			'~': path.resolve(import.meta.dirname, 'node_modules'),
+			'@': path.resolve(import.meta.dirname, 'src'),
 		},
-	};
-
-	if (command === 'build') {
-		if (config.resolve?.alias)
-			(config.resolve.alias as Record<string, string>)['./runtimeConfig'] = './runtimeConfig.browser';
-		config.build = { chunkSizeWarningLimit: 5000 };
-	} else config.define = { global: {} };
-
-	return config;
+	},
+	build: { chunkSizeWarningLimit: 5000 },
 });

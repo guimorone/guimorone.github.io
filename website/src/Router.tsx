@@ -1,4 +1,5 @@
-import { Navigate, RouterProvider, createHashRouter } from 'react-router-dom';
+import { Navigate, createHashRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
 import * as urlPaths from './constants/paths';
 import About from './pages/About';
 import Certifications from './pages/Certifications';
@@ -34,5 +35,5 @@ const router = createHashRouter([
 ]);
 
 export default function Router() {
-	return <RouterProvider router={router} future={{ v7_startTransition: false }} />;
+	return <RouterProvider router={router} />;
 }
