@@ -31,8 +31,8 @@ export const ONCASE_LINKEDIN_URL = 'https://www.linkedin.com/company/oncase';
 export const ONCASE_URL = 'https://www.oncase.com.br';
 export const SANDBOX_LINKEDIN_URL = 'https://www.linkedin.com/company/sbx-group';
 export const SANDBOX_URL = 'https://www.sbxgroup.com';
-export const THOUGHTFUL_LINKEDIN_URL = 'https://www.linkedin.com/company/thoughtful-ai';
-export const THOUGHTFUL_URL = 'https://www.thoughtful.ai';
+export const SMARTER_TECHNOLOGIES_LINKEDIN_URL = 'https://www.linkedin.com/company/106813484';
+export const SMARTER_TECHNOLOGIES_URL = 'https://smarter-technologies.com';
 
 export const INSTAGRAM_STATS_PROJECT_URL = `${GITHUB}/instagram-stats`;
 export const JOJOSUE_PROJECT_URL = `${GITHUB}/Jojosue`;

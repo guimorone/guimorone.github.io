@@ -67,8 +67,8 @@ import {
 	ONCASE_URL,
 	SANDBOX_LINKEDIN_URL,
 	SANDBOX_URL,
-	THOUGHTFUL_LINKEDIN_URL,
-	THOUGHTFUL_URL,
+	SMARTER_TECHNOLOGIES_LINKEDIN_URL,
+	SMARTER_TECHNOLOGIES_URL,
 } from '@/constants/urls';
 import { LinkedInIcon } from '@/utils/icons';
 import { CodeBracketIcon, DevicePhoneMobileIcon, GlobeAltIcon } from '@heroicons/react/24/solid';
@@ -144,9 +144,10 @@ export const experiences: ActivityType[] = [
 	},
 	{
 		title: 'Forward Deployed Engineer | Contract',
-		subtitle: 'Thoughtful AI. August 2025 - April 2026',
+		subtitle: 'Smarter Technologies. August 2025 - April 2026',
 		location: 'Austin, Texas, United States · Remote',
 		description: [
+			'Worked on the Thoughtful AI team.',
 			'Built Python RPA bots to automate Revenue Cycle Management (RCM) workflows for US healthcare providers, replacing repetitive manual tasks.',
 			'Built internal Python libraries, FastAPI RESTful APIs and tools that other engineers reused to develop and deploy bots faster.',
 			'Used ChatGPT and Cursor for AI-assisted development across bots and internal tooling.',
@@ -168,8 +169,8 @@ export const experiences: ActivityType[] = [
 			TERRAFORM,
 		],
 		links: [
-			{ Icon: GlobeAltIcon, label: 'Company Website', url: THOUGHTFUL_URL },
-			{ Icon: LinkedInIcon, label: "Company's LinkedIn", url: THOUGHTFUL_LINKEDIN_URL },
+			{ Icon: GlobeAltIcon, label: 'Company Website', url: SMARTER_TECHNOLOGIES_URL },
+			{ Icon: LinkedInIcon, label: "Company's LinkedIn", url: SMARTER_TECHNOLOGIES_LINKEDIN_URL },
 		],
 		Icon: getIcon(),
 	},
