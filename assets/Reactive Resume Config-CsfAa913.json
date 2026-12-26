@@ -14,7 +14,7 @@
   },
   "basics": {
     "name": "Guilherme Morone Araujo",
-    "headline": "Software Engineer | Python, Go, TypeScript | AWS, GCP, Docker, Kubernetes, Terraform",
+    "headline": "Software Engineer | Python | FastAPI | React | Next.js | Docker | AWS | GCP | TypeScript | Go | Terraform | Kubernetes",
     "email": "guimorone@gmail.com",
     "phone": "",
     "location": "Recife, Pernambuco, Brazil",
@@ -32,7 +32,7 @@
     "showHeading": true,
     "keepTogether": false,
     "startOnNewPage": false,
-    "content": "<p>Software Engineer with 4+ years of professional experience building backend services, RESTful APIs, data pipelines and web applications with Python (FastAPI, Django, Flask), Go and TypeScript. Experienced in deploying and running workloads on AWS and GCP with Docker, Kubernetes, Terraform and CI/CD, and using AI assistants such as Claude Code, ChatGPT and Cursor since 2025.</p>"
+    "content": "<p data-resume-whitespace=\"preserve\">Software Engineer with 5+ years of professional experience building backend services, RESTful APIs, data pipelines and web applications with Python (FastAPI, Django, Flask), Go and TypeScript. Experienced in deploying and running workloads on AWS and GCP with Docker, Kubernetes, Terraform and CI/CD, and using AI assistants such as Claude Code, ChatGPT and Cursor since 2025.</p>"
   },
   "sections": {
     "profiles": {
@@ -104,7 +104,7 @@
         {
           "id": "la3b5nhbrtkelljms1r9x69y",
           "hidden": false,
-          "company": "Thoughtful AI",
+          "company": "Smarter Technologies",
           "position": "Forward Deployed Engineer | Contract · Remote",
           "location": "Austin, Texas, United States",
           "period": "August 2025 – April 2026",
@@ -114,11 +114,11 @@
             "present": false
           },
           "website": {
-            "url": "https://www.thoughtful.ai",
+            "url": "https://smarter-technologies.com",
             "label": "Company Website",
             "inlineLink": true
           },
-          "description": "<ul><li><p>Built Python RPA bots to automate Revenue Cycle Management (RCM) workflows for US healthcare providers, replacing repetitive manual tasks.</p></li><li><p>Built internal Python libraries, FastAPI RESTful APIs and tools that other engineers reused to develop and deploy bots faster.</p></li><li><p>Used ChatGPT and Cursor for AI-assisted development across bots and internal tooling.</p></li></ul>",
+          "description": "<ul><li><p data-resume-whitespace=\"preserve\"><span>Worked on the Thoughtful AI team</span>.</p></li><li><p data-resume-whitespace=\"preserve\">Built Python RPA bots to automate Revenue Cycle Management (RCM) workflows for US healthcare providers, replacing repetitive manual tasks.</p></li><li><p>Built internal Python libraries, FastAPI RESTful APIs and tools that other engineers reused to develop and deploy bots faster.</p></li><li><p>Used ChatGPT and Cursor for AI-assisted development across bots and internal tooling.</p></li></ul>",
           "roles": []
         },
         {
@@ -185,7 +185,7 @@
           "id": "01a15f71-ec3c-706c-8c2a-fe7bda1191eb",
           "hidden": false,
           "company": "aca.so",
-          "position": "Mobile Engineer | Freelance · Remote",
+          "position": "Mobile Developer | Freelance · Remote",
           "location": "Recife, Pernambuco, Brazil",
           "period": "March 2024 – March 2024",
           "dates": {
@@ -221,7 +221,7 @@
           "description": "<ul><li><p>Developed Big Data applications on GCP and AWS, designed for scalability and low running costs.</p></li><li><p>Built RESTful backends with Python (Flask, Django) and frontends with React, React Redux and TypeScript.</p></li><li><p>Automated ETL pipelines with Apache Airflow and CI/CD pipelines with Docker and GitHub Actions.</p></li><li><p>Deployed applications to GCP (Cloud Run, Artifact Registry) and AWS (Amplify, Route 53, Lambda).</p></li></ul>",
           "roles": [
             {
-              "id": "01a15f61-219d-74f5-88c4-ab5224753ea1",
+              "id": "01a2a62e-4e7a-76af-ab53-81dd09bcf7fa",
               "position": "Full Stack Developer | Internship · Remote",
               "period": "February 2022 – August 2022",
               "dates": {
@@ -229,7 +229,7 @@
                 "end": "2022-08",
                 "present": false
               },
-              "description": "<p></p>"
+              "description": "<p data-resume-whitespace=\"preserve\"></p>"
             }
           ]
         },
@@ -237,7 +237,7 @@
           "id": "01a15f70-e3a8-757d-8685-f6d9f08921cb",
           "hidden": false,
           "company": "InSpace",
-          "position": "Mobile Engineer | Freelance · Remote",
+          "position": "Mobile Developer | Freelance · Remote",
           "location": "Recife, Pernambuco, Brazil",
           "period": "August 2022 – October 2022",
           "dates": {
@@ -259,11 +259,12 @@
           "company": "Educandus",
           "position": "Game Developer | Internship · Remote",
           "location": "Recife, Pernambuco, Brazil",
-          "period": "June 2021 – October 2021",
+          "period": "May 2020 – December 2020 and June 2021 – October 2021",
           "dates": {
-            "start": "2021-06",
-            "end": "2021-10",
-            "present": false
+            "start": null,
+            "end": null,
+            "present": false,
+            "raw": "May 2020 – December 2020 and June 2021 – October 2021"
           },
           "website": {
             "url": "https://educandus.com.br",
@@ -271,19 +272,7 @@
             "inlineLink": true
           },
           "description": "<ul><li><p>Built educational games for preschool to secondary school students with Construct 3 and JavaScript.</p></li></ul>",
-          "roles": [
-            {
-              "id": "01a15f64-0a6d-7689-8798-6669e50aa7ed",
-              "position": "Game Developer | Internship · Remote",
-              "period": "May 2020 – December 2020",
-              "dates": {
-                "start": "2020-05",
-                "end": "2020-12",
-                "present": false
-              },
-              "description": ""
-            }
-          ]
+          "roles": []
         }
       ]
     },
@@ -1458,7 +1447,7 @@
           "600"
         ],
         "fontSize": 10.5,
-        "lineHeight": 1.4
+        "lineHeight": 1.5
       },
       "heading": {
         "fontFamily": "IBM Plex Sans",
@@ -1476,6 +1465,7 @@
       "showCredit": true,
       "css": ""
     },
+    "fileName": "",
     "check": {
       "ignored": [
         "MISSING_PHONE:/basics/phone"
