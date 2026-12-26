@@ -58,4 +58,9 @@
 	html {
 		font-family: Montserrat, system-ui, sans-serif;
 	}
+
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
+		cursor: pointer;
+	}
 }
