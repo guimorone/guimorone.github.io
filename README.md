@@ -4,7 +4,8 @@ Application using React with TypeScript and Tailwind CSS.
 
 ## Dependencies
 
-- [bun](https://bun.com/docs/installation) v1.4.4
+- [bun](https://bun.com/docs/installation) v1.5.0
+- [Node.js](https://nodejs.org/en/download) v26.15.1
 
 ## Running Locally
 

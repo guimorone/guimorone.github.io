@@ -8,7 +8,7 @@ The repository root holds only CI and agent config. All application code lives i
 
 ## Commands
 
-Package manager is **bun** (pinned via `packageManager`; CI reads the version from the `BUN_VERSION` repo variable).
+Package manager is **bun** (pinned via `packageManager`; CI reads the version from there through `bun-version-file`).
 
 ```sh
 cd website/
@@ -25,15 +25,15 @@ bun run check        # knip + lint:fix + doctor — the full gate before committ
 
 There is **no test suite** — no test runner is installed and there are no test files. `bun run check` is the only automated verification; don't invent test commands.
 
-Formatting is enforced through `eslint-plugin-prettier` (config inline in `.eslintrc.cjs`), so there is no `.prettierrc` and no separate format script: **tabs**, single quotes, width 120, `trailingComma: 'es5'`, `arrowParens: 'avoid'`, semicolons. Import order is auto-sorted by `@ianvs/prettier-plugin-sort-imports` (`react` first, then builtins, third-party, relative, then all type imports last) — let `lint:fix` order imports rather than hand-arranging them.
+Formatting is enforced through `eslint-plugin-prettier` (config inline in `eslint.config.js`), so there is no `.prettierrc` and no separate format script: **tabs**, single quotes, width 120, `trailingComma: 'es5'`, `arrowParens: 'avoid'`, semicolons. Import order is auto-sorted by `@ianvs/prettier-plugin-sort-imports` (`react` first, then builtins, third-party, relative, then all type imports last) — let `lint:fix` order imports rather than hand-arranging them.
 
 ## Architecture
 
-Single-page React 18 + TypeScript + Tailwind SPA, statically hosted on GitHub Pages at `www.guimorone.com` (`website/public/CNAME`). No backend, no data fetching, no state management library — **all content is compile-time TypeScript data**.
+Single-page React 19 + TypeScript + Tailwind 4 SPA, statically hosted on GitHub Pages at `www.guimorone.com` (`website/public/CNAME`). No backend, no data fetching, no state management library — **all content is compile-time TypeScript data**.
 
 ### Routing uses a hash router on purpose
 
-`src/Router.tsx` builds a `createHashRouter` because GitHub Pages can't rewrite deep links to `index.html`. Routes are keyed off the string constants in `src/constants/paths.ts`; `/` and unknown paths render `<Navigate to={HOME} replace />`, so there is one redirect hop and no Back-button trap. Every page renders inside `src/pages/DefaultPage.tsx`, the layout route that supplies Navbar/Footer, `<ScrollRestoration />` (top on new navigations, restored on Back/Forward), and the document title (derived from the pathname via `getDocumentTitle` + `useDocumentTitle(title)` in `src/utils/hooks.ts`). Navigations that only change UI state on the same page pass `preventScrollReset` so the page does not jump.
+`src/Router.tsx` builds a `createHashRouter` because GitHub Pages can't rewrite deep links to `index.html`. Routes are keyed off the string constants in `src/constants/paths.ts`; `RouterProvider` comes from `react-router/dom` and everything else from `react-router`. `/` and unknown paths render `<Navigate to={HOME} replace />`, so there is one redirect hop and no Back-button trap. Every page renders inside `src/pages/DefaultPage.tsx`, the layout route that supplies Navbar/Footer, `<ScrollRestoration />` (top on new navigations, restored on Back/Forward), and the document title (derived from the pathname via `getDocumentTitle` + `useDocumentTitle(title)` in `src/utils/hooks.ts`). Navigations that only change UI state on the same page pass `preventScrollReset` so the page does not jump.
 
 ### UI state is derived, not mirrored
 
@@ -61,7 +61,7 @@ Each directory in `src/pages/` splits data from presentation:
 
 `getSkillData()` in `src/utils/index.ts` inverts that relationship: it imports **every** page config and filters each for entries mentioning a skill label, powering the "where I used this" modal on `/skills`. Consequences worth knowing before you refactor:
 
-- `src/utils/index.ts` deliberately depends on `src/pages/*/config.ts`. Adding a new category of experience means extending the `WorkPageType` union in `src/types/index.d.ts` **and** the `works` array and `switch` in `getSkillData`, or the new content silently won't appear in skill modals.
+- `src/utils/index.ts` deliberately depends on `src/pages/*/config.ts`. Adding a new category of experience means extending the `WorkPageType` union in `src/types/index.d.ts` **and** the `works` record in `getSkillData`; it is typed `Record<WorkPageType, …>`, so `tsc` fails until the new category is added.
 - Matching is by lowercased `label` string. `Feed` deep-links each skill chip to `/skills?skill=<label>`, and `/skills` opens that skill's modal and scrolls its entry into view. Renaming a skill's `label` breaks those links.
 
 ### Icons
@@ -73,6 +73,7 @@ Three icon shapes coexist under one `IconType` union (`src/types/icons.d.ts`): H
 - Aliases: `@` → `src/`, `~` → `node_modules/` (declared in both `vite.config.ts` and `tsconfig.json`).
 - PDFs and images are `import`ed from `src/assets/` so Vite fingerprints them; `public/` holds only `CNAME` and `logo.svg`.
 - Compose Tailwind classes with the `classNames` helper from `src/utils` (filters falsy, joins) — the codebase uses conditional-first argument order.
+- Tailwind 4 is configured in `src/index.css` through `@tailwindcss/vite`; there is no Tailwind or PostCSS config file. The `flowbite-react` Vite plugin (only `Tooltip` is used) regenerates `.flowbite-react/` on every `dev`/`build`; only its `config.json` is committed.
 - Styling is a fixed dark theme: zinc scale for surfaces/text, teal for primary actions, indigo for inline links. There is no light mode; the gradient background lives on `<html>` in `index.html`.
 - Prop types live in `src/types/components.d.ts` as `interface XProps`, imported via `import type`. Components are typed `FC<XProps>` or plain default-exported functions for pages.
 - `VITE_APP_NAME` (from `.env.development` / `.env.production`) is the document-title suffix and is also substituted into `index.html` as `%VITE_APP_NAME%`.
@@ -83,11 +84,10 @@ Three icon shapes coexist under one `IconType` union (`src/types/icons.d.ts`): H
 - `.github/workflows/deploy.yml`: pushes to `main` touching `website/**` run `bun run deploy` → `predeploy` builds (`tsc && vite build`) → `gh-pages -d dist` pushes to the `gh-pages` branch. There is no CI lint/typecheck job other than the `tsc` inside the build, so a type error fails the deploy.
 - Rollbacks: running the Deployment workflow manually with the optional `tag` input checks out that tag and deploys it with the gh-pages commit message `Deploy tag <tag>`.
 - `.github/workflows/bump.yml`: after the Pages deployment completes, reads `version` from `website/package.json` and cuts a GitHub release tagged `v<version>`. It skips deployments whose gh-pages commit message starts with "Deploy tag", so a rollback never creates or re-marks a release. **Bump `website/package.json` version manually** when a release is wanted, since the workflow only tags what it finds.
-- Dependencies are updated in-range with `bun update --save`; major upgrades (React 19, react-router 7, Tailwind 4, ESLint 10, Vite 8, TypeScript 7) are deliberately deferred.
+- Dependencies are updated in-range with `bun update --save`; TypeScript stays on 6.0 until `typescript-eslint` supports 7, and `@types/node` follows the Node major in `engines` and `deploy.yml` (26).
 
 ## Gotchas
 
 - **Never give `useEffect` a concise arrow body unless the expression really is a cleanup function.** React assigns the effect's return value to `destroy` and calls it on unmount, skipping only a literal `undefined`. `tsc` cannot catch a bad one, because `EffectCallback` is `() => void | Destructor` and `void`-typed DOM APIs are assignable to it — so `useEffect(() => window.scrollTo(0, 0), [])` type-checks, yet crashes with `destroy is not a function` in any browser where an extension has wrapped `scrollTo` into returning a value. Always use a block body: `useEffect(() => { window.scrollTo(0, 0); }, [])`.
 - The app renders under `StrictMode`, so effects double-invoke in dev.
-- **Stale Vite dep cache after `bun install`.** Vite 5.4 only invalidates its pre-bundle cache on lockfiles it recognizes, and it knows `bun.lockb` — not the text `bun.lock` that Bun 1.3 writes. So `node_modules/.vite/deps` can survive dependency upgrades and leave the browser mixing an old pre-bundled module graph with fresh `node_modules`. After any dependency change: `rm -rf node_modules/.vite`, restart `bun run dev`, hard-reload the browser.
 - `react-doctor` is vendored as an agent skill (`.agents/skills/react-doctor/`, mirrored to `.cursor/skills/`, pinned in `skills-lock.json`): run it after React changes, fix errors, re-run to confirm the score improved.
