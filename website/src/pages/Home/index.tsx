@@ -22,14 +22,14 @@ export default function Home() {
 				additionalButtons={additionalButtons}
 			/>
 			<p className="!mt-2 text-xs md:text-sm text-zinc-300">
-				You can always get the latest version{' '}
+				You can always get the{' '}
 				<a
 					href={RESUME_URL}
 					target="_blank"
 					rel="noopener noreferrer"
 					className="font-bold text-indigo-300 hover:text-indigo-200"
 				>
-					here
+					latest version of my résumé
 				</a>
 				.<br />
 				<span>

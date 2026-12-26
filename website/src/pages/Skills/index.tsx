@@ -93,7 +93,7 @@ export default function Skills() {
 				<p className="text-xs md:text-sm">
 					If you want to know more,&nbsp;
 					<a href={LINKEDIN_SKILLS_URL} target="_blank" className="text-indigo-300 hover:text-indigo-200">
-						click here
+						see my skills on LinkedIn
 					</a>
 				</p>
 			</GridContainer>
