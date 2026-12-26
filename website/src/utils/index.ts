@@ -47,50 +47,22 @@ export function sortByRatingFunction(e1: GenericData, e2: GenericData): -1 | 0 |
 	return e1.rating > e2.rating ? -1 : 1;
 }
 
-export function getSkillData(skillLabel: string): Partial<{ [key in WorkPageType]: ActivityType[] }> {
-	const works: WorkPageType[] = [
-		'Education',
-		'Jobs',
-		'Internships',
-		'Freelances',
-		'Projects',
-		'Courses & Certifications',
-	];
-	const skillData: Partial<{ [key in WorkPageType]: ActivityType[] }> = {};
+export function getSkillData(skillLabel: string): Partial<Record<WorkPageType, ActivityType[]>> {
+	const works: Record<WorkPageType, ActivityType[]> = {
+		Education: EducationExperiences,
+		Jobs: JobsExperiences,
+		Internships: InternshipsExperiences,
+		Freelances: FreelancesExperiences,
+		Projects: ProjectsExperiences,
+		'Courses & Certifications': CoursesCertificationsExperiences,
+	};
 
 	const checkExperience = (experience: ActivityType): boolean =>
-		!!experience?.skills?.find(skill => skill?.label?.toLowerCase() === skillLabel?.toLowerCase());
+		!!experience.skills?.some(skill => skill.label.toLowerCase() === skillLabel.toLowerCase());
 
-	works.forEach(work => {
-		let experiences: ActivityType[] = [];
-
-		switch (work) {
-			case 'Education':
-				experiences = EducationExperiences.filter(checkExperience);
-				if (experiences.length > 0) skillData[work] = experiences;
-				break;
-			case 'Jobs':
-				experiences = JobsExperiences.filter(checkExperience);
-				if (experiences.length > 0) skillData[work] = experiences;
-				break;
-			case 'Internships':
-				experiences = InternshipsExperiences.filter(checkExperience);
-				if (experiences.length > 0) skillData[work] = experiences;
-				break;
-			case 'Freelances':
-				experiences = FreelancesExperiences.filter(checkExperience);
-				if (experiences.length > 0) skillData[work] = experiences;
-				break;
-			case 'Projects':
-				experiences = ProjectsExperiences.filter(checkExperience);
-				if (experiences.length > 0) skillData[work] = experiences;
-				break;
-			case 'Courses & Certifications':
-				experiences = CoursesCertificationsExperiences.filter(checkExperience);
-				if (experiences.length > 0) skillData[work] = experiences;
-				break;
-		}
-	});
-
-	return skillData;
+	return Object.fromEntries(
+		Object.entries(works)
+			.map(([work, experiences]) => [work, experiences.filter(checkExperience)] as const)
+			.filter(([, experiences]) => experiences.length > 0)
+	);
 }
